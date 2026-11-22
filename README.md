@@ -185,3 +185,14 @@ npx serve
 
 - [MediaPipe Tasks Vision](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker)（Face Landmarker: 表情ブレンドシェイプ52種 / Pose Landmarker full model: 姿勢33点）
 - 依存ライブラリはCDN読み込みのみ。ビルド不要の静的サイト（`index.html` / `app.js` / `styles.css`）
+
+## ライセンス
+
+Reaction Meter の独自コードとドキュメントには [MIT License](LICENSE) が適用されます。Copyright (c) 2026 MLabPages
+
+アプリが外部から読み込む以下のライブラリとモデルには、各配布元の条件が適用されます。配布ファイルは上流から直接取得する構成です。
+
+- MediaPipe Tasks Vision 0.10.14（JavaScript・WebAssembly）は [Apache License 2.0](https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE)。
+- Face Landmarker は [公式ページが案内する Apache-2.0 の配布ファイル](https://huggingface.co/litert-community/MediaPipe-FaceLandmarker) と一致します。
+- Pose Landmarker（Full）は [Google のモデルカード](https://developers.google.com/ml-kit/images/vision/pose-detection/pose_model_card.pdf) に Apache-2.0 の記載があります。アプリは旧配布の `float16/1` を参照しており、当該バンドルを再配布する場合は配布条件を確認してください。
+- [qrcode-generator 1.4.4](https://registry.npmjs.org/qrcode-generator/1.4.4) は MIT License。Copyright (c) 2009 Kazuhiko Arase
