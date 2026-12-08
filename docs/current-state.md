@@ -1,12 +1,13 @@
 # Current state
 
-最終更新: 2026-11-23
+最終更新: 2026-12-08
 
 ## 現在の状態
 
 - ブランチ: `main`。push により GitHub Pages の公開ワークフローが実行される。
 - 公開先: `https://mlabpages.github.io/reaction-meter/`。公開状態は GitHub Actions と公開ファイルの内容で確認する。
 - 実装は `index.html` / `app.js` / `styles.css` を中心とする静的 Web アプリ。
+- 任意のオフライン準備で、計測画面・ライブラリ・モデルをブラウザ単位で一括保存する。公開時に保存対象の内容を変更したら `offline-assets.js` のキャッシュ版を上げる。
 - 独自コードとドキュメントのライセンスは [MIT](../LICENSE)。CDN から読み込むライブラリとモデルの条件は [README](../README.md#ライセンス) に記載している。
 - Face Landmarker と Pose Landmarker を使った表情・姿勢・視線の近似計測、CSV 出力、ブラウザ内セッション保存がある。
 - 任意機能として `collector.gs` を Google Apps Script にデプロイし、`summary` / `timeseries` を回収できる。

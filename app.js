@@ -1,18 +1,7 @@
 // Reaction Meter — カメラ映像から表情・姿勢の特徴量をブラウザ内で推定するツール。
 // 映像フレームは MediaPipe に渡して数値化されるだけで、保存・送信は一切行わない。
 
-import {
-  FilesetResolver,
-  FaceLandmarker,
-  PoseLandmarker,
-} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
-
-const MEDIAPIPE_WASM =
-  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";
-const FACE_MODEL =
-  "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
-const POSE_MODEL =
-  "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task";
+import { VISION, WASM, FACE_MODEL, POSE_MODEL } from "./offline-assets.js";
 
 const SAMPLE_INTERVAL_MS = 200; // 5Hz で時系列に記録
 const POSE_INTERVAL_MS = 180;   // fullモデルに合わせ、姿勢推定は少し間引いて負荷を下げる
@@ -171,13 +160,16 @@ function setStatus(msg, isError = false) {
 // ---------- モデル読み込み ----------
 async function loadModels() {
   setStatus("解析モデルを読み込み中…（初回は数秒かかります）");
-  const vision = await FilesetResolver.forVisionTasks(MEDIAPIPE_WASM);
-  faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
-    baseOptions: { modelAssetPath: FACE_MODEL, delegate: "GPU" },
-    outputFaceBlendshapes: true,
-    runningMode: "VIDEO",
-    numFaces: 1,
-  });
+  const { FilesetResolver, FaceLandmarker, PoseLandmarker } = await import(VISION);
+  const vision = await FilesetResolver.forVisionTasks(WASM);
+  if (!faceLandmarker) {
+    faceLandmarker = await FaceLandmarker.createFromOptions(vision, {
+      baseOptions: { modelAssetPath: FACE_MODEL, delegate: "GPU" },
+      outputFaceBlendshapes: true,
+      runningMode: "VIDEO",
+      numFaces: 1,
+    });
+  }
   poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
     baseOptions: { modelAssetPath: POSE_MODEL, delegate: "GPU" },
     runningMode: "VIDEO",
@@ -264,7 +256,7 @@ async function startCamera() {
   cameraBusy = true;
   updateCameraControls();
   try {
-    if (!faceLandmarker) await loadModels();
+    if (!faceLandmarker || !poseLandmarker) await loadModels();
     stream = await navigator.mediaDevices.getUserMedia(cameraConstraints());
     els.video.srcObject = stream;
     await new Promise((res) => (els.video.onloadedmetadata = res));

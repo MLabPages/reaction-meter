@@ -68,6 +68,11 @@
       <label class="toggle"><input type="checkbox" id="chkMirror" checked> ミラー表示</label>
     </div>
     <div id="status" class="status"></div>
+    <details>
+      <summary>オフライン準備（任意）</summary>
+      <p id="offlineStatus" class="status" role="status">Wi-Fiのある場所で、このブラウザに計測用ファイルを保存できます。</p>
+      <button id="btnOffline" class="btn" disabled>この端末に保存する</button>
+    </details>
   </section>
 
   <!-- 右：リアルタイム指標 -->
@@ -294,5 +299,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script type="module" src="app.js"></script>
+<script type="module" src="offline.js"></script>
 </body>
 </html>
